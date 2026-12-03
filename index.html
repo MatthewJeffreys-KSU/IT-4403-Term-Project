@@ -1,9 +1,93 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    
-  </head>
-  <body>
-    
-  </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaSearch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+      <h1>CinemaSearch</h1>
+
+      <nav aria-label="Main navigation">
+        <button id="showDiscovery">Discover</button>
+        <button id="showWatchlist">My Watchlist</button>
+      </nav>
+    </header>
+
+  <main>
+
+    <section id="discoverySection">
+      <h2>Discover Movies</h2>
+      <p>Search for movies, Explore titles, Create your own personalized movie watchlist.</p>
+
+        <div id="searchControls">
+
+            <label for="searchInput">Movie Title:</label>
+            <input type="search" is="searchInput" placeholder="Enter a movie title">
+
+            <label for="genreSelect">Genre:</label>
+            <select id="genreSelect">
+                <option value="">All Genres</option>
+                <option value="28">Action</option>
+                <option value="">Adventure</option>
+                <option value="12">Animation</option>
+                <option value="16">Comedy</option>
+                <option value="35">Crime</option>
+                <option value="80">Drama</option>
+                <option value="14">Fantasy</option>
+                <option value="27">Horror</option>
+                <option value="10749">Romance</option>
+                <option value="878">Sci-Fi</option>
+                <option value="53">Thriller</option>
+            </select>
+
+            <button id="searchButton">Search</button>
+
+        </div>
+
+        <div id="statusMessage" role="status" aria-live="polite"></div>
+
+        <h2>Popular Movies</h2>
+
+        <div id="popularMovies" class="movieGrid"></div>
+    </section>
+
+    <section id="searchSection">
+      <h2>Search Results</h2>
+        
+      <div id="searchResults" class="movieGrid">
+
+          <article class="movieCard">
+              <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+                  alt="Spider-Man: Brand New Day Movie poster">
+
+              <h3>Spider-Man: Brand New Day</h3>
+              <p>Release Year: 2026</p>
+
+              <button class="movieDetailsButton">
+                  View Details
+              </button>
+          </article>
+      </div>
+    </section>
+
+    <section id="detailsSection">
+      <h2>Movie Details</h2>
+      <div id="movieDetails"></div>
+    </section>
+
+    <section id="watchlistSection">
+      <h2>My Watchlist</h2>
+      <div id="watchlistResults" class="movieGrid"></div>
+      
+  </main>
+
+  <footer>
+    <p>Cinema Search | Powered by TMDB</p>
+  </footer>
+</body>
 </html>
