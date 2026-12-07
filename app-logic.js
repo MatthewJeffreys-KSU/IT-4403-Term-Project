@@ -1,9 +1,21 @@
 $(document).ready(function(){
     const resultTemplate = '' + 
-        '<div class="result-card">' +
+        '<div class="movieCard">' +
             '{{#poster_path}}<img src="http://image.tmdb.org/t/p/w154{{poster_path}}" alt="Poster for {{title}}">{{/poster_path}}' +
             '<span class="pseudolink" data-movieid="{{id}}">{{title}}</span>' +
         '</div>';
+
+    const detailsTemplate = '' +
+        '<div class="movieInfo">' +
+        '{{#poster_path}}<img src="http://image.tmdb.org/t/p/w342{{poster_path}}" alt="Poster for {{title}}">{{/poster_path}}' +
+        '<p><strong>Release Date: </strong>{{release_date}}</p>' +
+        '<p><strong>Genres: </strong>{{#genres}}{{name}}, {{/genres}}</p>' +
+        '<p><strong>Runtime: </strong> {{runtime}} minutes</p>' +
+        '<p><strong>Overview: </strong> {{overview}}</p>' +
+        '</div>';
+
+    $("#searchSection").hide();
+    $("#detailsSection").hide();
 
     const apiKey = "e5f9460ff739648de5e97797539929aa";
     function search(){
@@ -26,7 +38,35 @@ $(document).ready(function(){
             $("#searchResults").append("<p class='error-message'>There was an error retrieving the results: "
                 + textStatus + errorThrown + "</p>");
         });
+
+        $("#searchSection").show();
+    }
+
+    function getDetails(id){
+        let searchURL = "https://api.themoviedb.org/3/movie/" + id;
+
+        $.getJSON(searchURL, {api_key: apiKey})
+        .done(function(data){
+            $("#movieDetails").empty();
+
+            $("#movieDetails").append(Mustache.render(detailsTemplate, data));
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            $("#movieDetails").empty();
+            $("#movieDetails").append("<p class='error-message'>There was an error retrieving the results: "
+                + textStatus + errorThrown + "</p>");
+        });
+
+        $("#searchSection").hide();
+        $("#detailsSection").show();
     }
 
     $("#searchButton").click(search);
+    $("#searchResults").on("click", ".pseudolink", function(){
+        getDetails( $(this).data("movieid") );
+    });
+    $("#backToResults").click(function(){
+        $("#detailsSection").hide();
+        $("#searchSection").show();
+    });
 });
