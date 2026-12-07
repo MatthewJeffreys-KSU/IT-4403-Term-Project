@@ -130,7 +130,7 @@ footer {
 }
 
 .movieCard img {
-  width: 100px;
+  width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 5px;
@@ -143,7 +143,7 @@ footer {
 }
 
 .movieCard p {
-  color: lightgray;
+  color: white;
   margin: 5px 0 15px;
 }
 
@@ -156,6 +156,7 @@ footer {
   border-radius: 5px;
   font-weight: bold;
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .pseudolink:hover {
@@ -227,6 +228,11 @@ header {
 
 .movieCard h3 {
   font-size: 16px;
+}
+
+.movieInfo {
+  flex-direction: column;
+  padding: 15px;
 }
 
 .movieInfo img {
