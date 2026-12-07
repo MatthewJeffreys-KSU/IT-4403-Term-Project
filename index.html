@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CinemaSearch</title>
     <link rel="stylesheet" href="style.css">
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
     <script src="app-logic.js"></script>
@@ -13,76 +15,81 @@
 <body>
 
     <header>
-      <h1>CinemaSearch</h1>
+        <h1>CinemaSearch</h1>
 
-      <nav aria-label="Main navigation">
-        <button id="showDiscovery">Discover</button>
-        <button id="showWatchlist">My Watchlist</button>
-      </nav>
+        <nav aria-label="Main navigation">
+            <button id="showDiscovery">Discover</button>
+            <button id="showWatchlist">My Watchlist</button>
+        </nav>
     </header>
 
-  <main>
-
-    <div id="popularMovies" class="movieGrid">
-        <h2>Popular Movies</h2>
-    </div>
-
-    <section id="discoverySection">
-      <h2>Discover Movies</h2>
-      <p>Search for movies, Explore titles, Create your own personalized movie watchlist.</p>
-
-        <div id="searchControls">
-
-            <label for="searchInput">Movie Title:</label>
-            <input type="search" id="searchInput" placeholder="Enter a movie title">
-
-            <label for="genreSelect">Genre:</label>
-            <select id="genreSelect">
-                <option value="">All Genres</option>
-                <option value="28">Action</option>
-                <option value="">Adventure</option>
-                <option value="12">Animation</option>
-                <option value="16">Comedy</option>
-                <option value="35">Crime</option>
-                <option value="80">Drama</option>
-                <option value="14">Fantasy</option>
-                <option value="27">Horror</option>
-                <option value="10749">Romance</option>
-                <option value="878">Sci-Fi</option>
-                <option value="53">Thriller</option>
-            </select>
-
-            <button id="searchButton">Search</button>
-
-        </div>
+    <main>
 
         <div id="statusMessage" role="status" aria-live="polite"></div>
 
-        
-    </section>
+        <section id="discoverySection">
+            <h2>Discover Movies</h2>
 
-    <section id="searchSection">
-      <h2>Search Results</h2>
-        
-      <div id="searchResults" class="movieGrid"></div>
-    </section>
+            <p>Search for movies, explore titles, and create your own personalized movie watchlist.</p>
 
-    <section id="detailsSection">
-      <h2>Movie Details</h2>
-      <div id="movieDetails"></div></div>
+            <div id="searchControls">
 
-        <button id="backToResults">Back to Results</button>
-        
-    </section>
+                <label for="searchInput">Movie Title:</label>
+                <input type="search" id="searchInput" placeholder="Enter a movie title">
 
-    <section id="watchlistSection">
-      <h2>My Watchlist</h2>
-      <div id="watchlistResults" class="movieGrid"></div>
-      
-  </main>
+                <label for="genreSelect">Genre:</label>
 
-  <footer>
-    <p>Cinema Search | Powered by TMDB</p>
-  </footer>
+                <select id="genreSelect">
+                    <option value="">All Genres</option>
+                    <option value="28">Action</option>
+                    <option value="12">Adventure</option>
+                    <option value="16">Animation</option>
+                    <option value="35">Comedy</option>
+                    <option value="80">Crime</option>
+                    <option value="18">Drama</option>
+                    <option value="14">Fantasy</option>
+                    <option value="27">Horror</option>
+                    <option value="10749">Romance</option>
+                    <option value="878">Sci-Fi</option>
+                    <option value="53">Thriller</option>
+                </select>
+
+                <button id="searchButton">Search</button>
+
+            </div>
+
+            <h2>Popular Movies</h2>
+
+            <div id="popularMovies" class="movieGrid"></div>
+
+        </section>
+
+        <section id="searchSection">
+            <h2>Search Results</h2>
+
+            <div id="searchResults" class="movieGrid"></div>
+        </section>
+
+        <section id="detailsSection">
+            <h2>Movie Details</h2>
+
+            <div id="movieDetails"></div>
+
+            <button id="backToResults">Back to Results</button>
+        </section>
+
+        <section id="watchlistSection">
+            <h2>My Watchlist</h2>
+
+            <div id="watchlistResults" class="movieGrid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CinemaSearch | Powered by TMDB</p>
+    </footer>
+
 </body>
 </html>
+
