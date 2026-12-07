@@ -14,10 +14,26 @@ $(document).ready(function(){
         '<p><strong>Overview: </strong> {{overview}}</p>' +
         '</div>';
 
+    $("#discoverySection").hide();
     $("#searchSection").hide();
     $("#detailsSection").hide();
+    $("#watchlistSection").hide();
 
     const apiKey = "e5f9460ff739648de5e97797539929aa";
+    let searchPerformed = false;
+
+    $.getJSON("https://api.themoviedb.org/3/movie/popular", {api_key: apiKey})
+        .done(function(data){
+            $.each(data.results, function(index, movie){
+                $("#popularMovies").append(Mustache.render(resultTemplate, movie));
+            })
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            $("#searchResults").empty();
+            $("#searchResults").append("<p class='error-message'>There was an error retrieving the results: "
+                + textStatus + errorThrown + "</p>");
+        });
+
     function search(){
         let searchURL = "https://api.themoviedb.org/3/search/movie";
 
@@ -39,6 +55,8 @@ $(document).ready(function(){
                 + textStatus + errorThrown + "</p>");
         });
 
+        searchPerformed = true;
+        $("#popularMovies").hide();
         $("#searchSection").show();
     }
 
@@ -57,6 +75,7 @@ $(document).ready(function(){
                 + textStatus + errorThrown + "</p>");
         });
 
+        $("#popularMovies").hide();
         $("#searchSection").hide();
         $("#detailsSection").show();
     }
@@ -65,8 +84,27 @@ $(document).ready(function(){
     $("#searchResults").on("click", ".pseudolink", function(){
         getDetails( $(this).data("movieid") );
     });
+    $("#popularMovies").on("click", ".pseudolink", function(){
+        getDetails( $(this).data("movieid") );
+    });
     $("#backToResults").click(function(){
         $("#detailsSection").hide();
-        $("#searchSection").show();
+        if(searchPerformed)
+            $("#searchSection").show();
+        else
+            $("#popularMovies").show();
+    });
+    $("#showDiscovery").click(function(){
+        $("#detailsSection").hide();
+        $("#popularMovies").hide();
+        $("#watchlistSection").hide();
+        $("#discoverySection").show();
+    });
+    $("#showWatchlist").click(function(){
+        $("#detailsSection").hide();
+        $("#popularMovies").hide();
+        $("#searchSection").hide();
+        $("#discoverySection").hide();
+        $("#watchlistSection").show();
     });
 });
