@@ -22,7 +22,8 @@ $(document).ready(function(){
     $("#watchlistSection").hide();
 
     const apiKey = "e5f9460ff739648de5e97797539929aa";
-    let searchPerformed = false;
+    let fromSearch = false;
+    let fromWatchlist = false;
     let currentPage = 1;
     let watchlist = [];
     let watchlistData = JSON.parse(localStorage.getItem("watchlist"));
@@ -86,7 +87,7 @@ $(document).ready(function(){
                 + textStatus + errorThrown + "</p>");
         });
 
-        searchPerformed = true;
+        fromSearch = true;
         $("#popularMovies").hide();
         $("#searchSection").show();
     }
@@ -137,8 +138,14 @@ $(document).ready(function(){
     });
     $("#backToResults").click(function(){
         $("#detailsSection").hide();
-        if(searchPerformed)
+        if(fromSearch){
+            fromSearch = false;
             $("#searchSection").show();
+        }
+        else if(fromWatchlist){
+            fromWatchlist = false;
+            $("#watchlistSection").show();
+        }
         else
             $("#popularMovies").show();
     });
