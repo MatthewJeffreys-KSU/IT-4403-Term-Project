@@ -23,6 +23,7 @@ $(document).ready(function(){
 
     const apiKey = "e5f9460ff739648de5e97797539929aa";
     let searchPerformed = false;
+    let currentPage = 1;
 
     $.getJSON("https://api.themoviedb.org/3/movie/popular", {api_key: apiKey})
         .done(function(data){
@@ -49,7 +50,7 @@ $(document).ready(function(){
     function search(){
         let searchURL = "https://api.themoviedb.org/3/search/movie";
 
-        $.getJSON(searchURL, {api_key: apiKey, query: $("#searchInput").val()})
+        $.getJSON(searchURL, {api_key: apiKey, query: $("#searchInput").val(), page: currentPage})
         .done(function(data){
             $("#searchResults").empty();
 
@@ -61,6 +62,16 @@ $(document).ready(function(){
                 if($("#genreSelect").val() == "" || movie.genre_ids.includes(Number($("#genreSelect").val())))
                     $("#searchResults").append(Mustache.render(resultTemplate, movie));
             })
+
+            if(currentPage == 1)
+                $(".prev-page").hide();
+            else
+                $(".prev-page").show();
+
+            if(currentPage < data.total_pages)
+                $(".next-page").show();
+            else
+                $(".next-page").hide();
         })
         .fail(function(jqXHR, textStatus, errorThrown){
             $("#statusMessage").empty();
@@ -119,5 +130,13 @@ $(document).ready(function(){
         $("#searchSection").hide();
         $("#discoverySection").hide();
         $("#watchlistSection").show();
+    });
+    $(".prev-page").click(function(){
+        currentPage--;
+        search();
+    });
+    $(".next-page").click(function(){
+        currentPage++;
+        search();
     });
 });
