@@ -96,9 +96,9 @@ $(document).ready(function(){
     });
     $("#showDiscovery").click(function(){
         $("#detailsSection").hide();
-        $("#popularMovies").hide();
         $("#watchlistSection").hide();
         $("#discoverySection").show();
+        $("#popularMovies").show();
     });
     $("#showWatchlist").click(function(){
         $("#detailsSection").hide();
