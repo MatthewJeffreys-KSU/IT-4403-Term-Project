@@ -14,6 +14,8 @@ $(document).ready(function(){
         '<p><strong>Overview: </strong> {{overview}}</p>' +
         '</div>';
 
+    const genreSelectTemplate = '{{#genres}}<option value="{{id}}">{{name}}</option>{{/genres}}';
+
     $("#discoverySection").hide();
     $("#searchSection").hide();
     $("#detailsSection").hide();
@@ -29,8 +31,18 @@ $(document).ready(function(){
             })
         })
         .fail(function(jqXHR, textStatus, errorThrown){
-            $("#searchResults").empty();
-            $("#searchResults").append("<p class='error-message'>There was an error retrieving the results: "
+            $("#statusMessage").empty();
+            $("#statusMessage").append("<p class='error-message'>There was an error retrieving the results: "
+                + textStatus + errorThrown + "</p>");
+        });
+
+    $.getJSON("https://api.themoviedb.org/3/genre/movie/list", {api_key: apiKey})
+        .done(function(data){
+            $("#genreSelect").append(Mustache.render(genreSelectTemplate, data));
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            $("#statusMessage").empty();
+            $("#statusMessage").append("<p class='error-message'>There was an error retrieving the results: "
                 + textStatus + errorThrown + "</p>");
         });
 
@@ -46,12 +58,13 @@ $(document).ready(function(){
             }
 
             $.each(data.results, function(index, movie){
-                $("#searchResults").append(Mustache.render(resultTemplate, movie));
+                if($("#genreSelect").val() == "" || movie.genre_ids.includes(Number($("#genreSelect").val())))
+                    $("#searchResults").append(Mustache.render(resultTemplate, movie));
             })
         })
         .fail(function(jqXHR, textStatus, errorThrown){
-            $("#searchResults").empty();
-            $("#searchResults").append("<p class='error-message'>There was an error retrieving the results: "
+            $("#statusMessage").empty();
+            $("#statusMessage").append("<p class='error-message'>There was an error retrieving the results: "
                 + textStatus + errorThrown + "</p>");
         });
 
@@ -70,8 +83,8 @@ $(document).ready(function(){
             $("#movieDetails").append(Mustache.render(detailsTemplate, data));
         })
         .fail(function(jqXHR, textStatus, errorThrown){
-            $("#movieDetails").empty();
-            $("#movieDetails").append("<p class='error-message'>There was an error retrieving the results: "
+            $("#statusMessage").empty();
+            $("#statusMessage").append("<p class='error-message'>There was an error retrieving the results: "
                 + textStatus + errorThrown + "</p>");
         });
 
