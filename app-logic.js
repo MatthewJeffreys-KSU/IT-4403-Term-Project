@@ -11,7 +11,7 @@ $(document).ready(function(){
         '<p><strong>Release Date: </strong>{{release_date}}</p>' +
         '<p><strong>Genres: </strong>{{#genres}}{{name}}, {{/genres}}</p>' +
         '<p><strong>Runtime: </strong> {{runtime}} minutes</p>' +
-        '<p><strong>Overview: </strong> {{overview}}</p>' +
+        '<p><strong>Overview: </strong> {{overview}}</p>' + +
         '</div>';
 
     const genreSelectTemplate = '{{#genres}}<option value="{{id}}">{{name}}</option>{{/genres}}';
@@ -24,6 +24,9 @@ $(document).ready(function(){
     const apiKey = "e5f9460ff739648de5e97797539929aa";
     let searchPerformed = false;
     let currentPage = 1;
+    let watchlist = [];
+    watchlist.push(localStorage.getItem("watchlist"));
+    let details_id;
 
     $.getJSON("https://api.themoviedb.org/3/movie/popular", {api_key: apiKey})
         .done(function(data){
@@ -85,6 +88,7 @@ $(document).ready(function(){
     }
 
     function getDetails(id){
+        details_id = id;
         let searchURL = "https://api.themoviedb.org/3/movie/" + id;
 
         $.getJSON(searchURL, {api_key: apiKey})
@@ -99,6 +103,15 @@ $(document).ready(function(){
                 + textStatus + errorThrown + "</p>");
         });
 
+        if(watchlist.includes(Number(id))){
+            $("#addToWatchlist").hide();
+            $("#removeFromWatchlist").show();
+        }
+        else{
+            $("#addToWatchlist").show();
+            $("#removeFromWatchlist").hide();
+        }
+
         $("#popularMovies").hide();
         $("#searchSection").hide();
         $("#detailsSection").show();
@@ -109,6 +122,9 @@ $(document).ready(function(){
         getDetails( $(this).data("movieid") );
     });
     $("#popularMovies").on("click", ".pseudolink", function(){
+        getDetails( $(this).data("movieid") );
+    });
+    $("#watchlistResults").on("click", ".pseudolink", function(){
         getDetails( $(this).data("movieid") );
     });
     $("#backToResults").click(function(){
@@ -129,6 +145,14 @@ $(document).ready(function(){
         $("#popularMovies").hide();
         $("#searchSection").hide();
         $("#discoverySection").hide();
+
+        $.each(watchlist, function(index, id){
+            $.getJSON("https://api.themoviedb.org/3/movie/" + id, {api_key: apiKey})
+            .done(function(movie){
+                $("#watchlistResults").append(Mustache.render(resultTemplate, movie));
+            });
+        });
+
         $("#watchlistSection").show();
     });
     $(".prev-page").click(function(){
@@ -138,5 +162,17 @@ $(document).ready(function(){
     $(".next-page").click(function(){
         currentPage++;
         search();
+    });
+    $("#addToWatchlist").on("click", function(){
+        $("#addToWatchlist").hide();
+        $("#removeFromWatchlist").show();
+        watchlist.push(details_id);
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
+    });
+    $("#removeFromWatchlist").click(function(){
+        $("#addToWatchlist").show();
+        $("#removeFromWatchlist").hide();
+        watchlist.splice(watchlist.indexOf(details_id));
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
     });
 });
