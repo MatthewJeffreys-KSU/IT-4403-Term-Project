@@ -25,7 +25,7 @@ $(document).ready(function(){
     let searchPerformed = false;
     let currentPage = 1;
     let watchlist = [];
-    watchlist.push(localStorage.getItem("watchlist"));
+    watchlist.push(JSON.parse(localStorage.getItem("watchlist")));
     let details_id;
 
     $.getJSON("https://api.themoviedb.org/3/movie/popular", {api_key: apiKey})
