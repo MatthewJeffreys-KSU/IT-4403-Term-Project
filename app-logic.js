@@ -112,6 +112,7 @@ $(document).ready(function(){
             $("#removeFromWatchlist").hide();
         }
 
+        $("#watchlistSection").hide();
         $("#popularMovies").hide();
         $("#searchSection").hide();
         $("#detailsSection").show();
@@ -146,6 +147,7 @@ $(document).ready(function(){
         $("#searchSection").hide();
         $("#discoverySection").hide();
 
+        $("#watchlistResults").empty();
         $.each(watchlist, function(index, id){
             $.getJSON("https://api.themoviedb.org/3/movie/" + id, {api_key: apiKey})
             .done(function(movie){
